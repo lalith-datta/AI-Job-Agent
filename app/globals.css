@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --surface: #f8fafc;        /* slate-50 */
+  --border: #e2e8f0;         /* slate-200 */
+  --text: #0f172a;           /* slate-900 */
+  --text-muted: #475569;     /* slate-600 */
+  --text-subtle: #64748b;    /* slate-500 */
+  --brand: #7c3aed;          /* violet-600 */
+  --brand-hover: #6d28d9;    /* violet-700 */
+  --brand-soft: #f5f3ff;     /* violet-50 */
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  letter-spacing: -0.011em;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Slim, minimal scrollbars (sitewide)
+   ============================================================ */
+
+/* Firefox / Edge / IE: native thin */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225) transparent;     /* slate-300 thumb */
+}
+*:hover {
+  scrollbar-color: rgb(148 163 184) transparent;     /* slate-400 thumb on hover */
+}
+
+/* Chromium / WebKit: small, rounded, transparent track */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 150ms ease-out;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: rgb(203 213 225);                       /* slate-300 */
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184);                       /* slate-400 */
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-corner { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Hide scrollbar entirely (used on tab strips) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ============================================================
+   Motion utilities
+   ============================================================ */
+
+/* Drawer / toasts now use motion. Keeping these for non-motion fallbacks if any. */
+@keyframes drawerSlide {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.drawer-slide-in { animation: drawerSlide 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Page / section mount */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Stagger — readable via inline --i */
+.stagger {
+  opacity: 0;
+  animation: fadeInUp 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+/* Subtle hover lift used on rows / cards */
+.hover-lift {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+.hover-lift:hover {
+  background-color: rgb(248 250 252);                /* slate-50 */
+}
+
+/* Smooth all-the-things default for buttons, inputs, links */
+button, a, [role="button"], input, select, textarea {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

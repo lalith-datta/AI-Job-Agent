@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+.vercel
+.turbo
+.tsbuildinfo
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Claude Code local settings (contains personal JWTs / allowlists)
+.claude/settings.local.json
+# Python bytecode from skill scripts
+.claude/skills/**/__pycache__/
+worker.log
+worker.log.err
+worker.pid
